@@ -284,7 +284,7 @@ input:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(255,92,138,.18)}
     </section>
 
     <section class="sec" id="chatSec" hidden>
-      <div class="sec-title"><span class="line"></span>أول رسالة بينا<span class="line"></span></div>
+      <div class="sec-title"><span class="line"></span>كلها بدأت بنقطة…<span class="line"></span></div>
       <div class="chat glass" id="chatFirst"></div>
       <p class="chat-date" id="chatDate"></p>
     </section>
@@ -428,14 +428,11 @@ var CONFIG = {
     "أفطر معاكي أول يوم رمضان",
     "أشوفك مبسوطة وأنا واقف جنبك"
   ],
-  letterCipher: { iter: 200000, salt: "uQvTr36Xj7YKd3sE7+YnLw==", iv: "rLJtUnOubZPI/uIq", tag: "OXNoRTYYb8a9/0cl2Z2UKg==", ct: "TaKuhXYGAIBPI9Pi+Ss+4MkULWukxWqEUVv5a8f5M9p68aHEccjHrPSj4zCiEQ/I76N8EZmPefJMzdMmJQPu4NFl6HQiKfZignbC5bNtCzReyHe+yfbqcHrT9XaSMOGVg1Ow/AiiKWcNeTC5gjZzYRwr/26V1fyibmagf0EboYqgN3ya1mEsNDX+U/FbjNyBda54dVXk6kTo95/CFhHJFGvUBgZFe3/TcsTFdF5qcbZtrVvze1n5bGt2WRZDrwxXXwoliVlaaSNQKJoF/Zpig5HYdyskHn8+d01qgxE6ZjnTbRB/yrmpaerqRHId4VaVApKXnrIEvhTM1ORdIpmQMWGAD5Dl44JqR1xP7mvaPQhwcAuf6VBznKV7LRtRsCbYwv4jLXCVeSUiGg+Uupw8fGPAOs/hFdmQZo4n6IQOtGQvJWF6bzZe2/3w8Bz2iSxGxHrezSmo/Ev29fB7l4gconjfKEdj0T8bNQzj/Ahdg53wSpA28QSxjy1WB605aPuG+vRo0JtKClBpvVsTPl/N7I2UQIECKxRz57miGwLkdEVaZ0m7sBcYCk11YZ4570vWJneTt2T1hYRVi6qjHlWgjvwHuV7mqUUcpDi8U+xxffs1GEBcJHzgHfL+z3MIElxhQaXzmBzwEUXDmEyQgCL7+k9SPpg09/X6r/9GVd/Ue7GgwYDNAGAo5qc+V73Fwo3IkdBRQtx+Ny+M2mQ5UhosOPJLyopk+Ab8lswGaj5UKyR6rX3MUk5u37GLC37n+KMfR8IWqCNT2vEgKpn4ICdqf8nU89Q3w8P62+7vE2pep6SRAJ5ZfSA2Xjgjijfw3UThE+Y4EPpxYc0=" },   /* يتولّد وقت البناء — ما تعدلهاش بايدك */
-  /* أول رسالة بينا + جمل من كلامها — تتحط هنا كنص عادي والبناء بيشفّرها.
-     مثال:
-     chat: { first: { from:"her", text:"...", time:"9:41 م" },
-             quotes: [ {from:"her", text:"...", time:""} ],
-             since: "١٧/١٢/٢٠٢٦" },
-     لو فاضية سيبها null. */
-  chatCipher: null,
+  letterCipher: { iter: 200000, salt: "yazPvJp4DFLsDfo0iWp5Ng==", iv: "Z3MN7ip8hX8fF6sU", tag: "9ZNBhsaIaDEgPrSnFzuuMg==", ct: "onfSR5g7hazofiP6uIOrY4QCN8WkC646CK+tyC8QGgATL2X/RfMMxgUsexbDFjP+znDDJ3Pql4C2AqdRaXxOqzdQTpT36ZcAnoZIgLOpQJO4nggJTFpHY+ItcJ5pW174nhUBKgb0iZ/e4NCOnHDsLBPDPW/22cBB0ecs3mC67ROV9rfYr4p2iwE0enMWANOJBlLmZlOFAUUcX7Pim7/4VI0IugB9e4dX8jxXP9PkpF0V4wkhM0rXsLigJ+ZN0rkIE3kqZ3pKoUB4MBvtaanWmGe6pQAsnHdKqaZkSHsJDtVR7UKc/XLDvIUBCA0nMvGp9xHmzfQ4SH8HNEGH+8+O/HGUBcb/+dmFVYyRXlU7ZIyLsCYsdoYYq20pgWOAVc+IPiPIFTETrpG74K8Kpii2a73/oonsX+mK1lvd/TfdMJFxVLw2WF6SZ8zFBEe1afFpbPqWnuCc5WONRd0PayApEWkTLzo5if1D0j+bUUkG7QJQdTc6UJzb5RYJ6mpqdhbABj6i9J1uwwe/GwincB7zX+XWepW3jEfFqGep5Ta+f+SKPBsq5rlATY6tVdVPkrTk/b2PgkzX/SV2pGcNqGy3qNqdaDcCAO5OR3Ees5pUffyBDDuu1y4HCf2vPxFtb8leA/4huQdEqbEyNbOCq4p7+cvneGANgcpmtayui2XAMjomYNHb4cNiCAvdtD/s7t0GEL9JL7+VVwkU6ZtOBbR9xsv+PO31MMs1Yimg+FaNeAXH4IJNPAzNZTj3wPeyvPChViBqabDPZRl0A+Lmm63Zo2DzqdMx+W1ptf6jND8L3J+jgYr6RdfYRZ9wjA2GZrAqZP5WDWx0dq0=" },   /* يتولّد وقت البناء — ما تعدلهاش بايدك */
+  /* كلام حقيقي بينهم — نص عادي هنا، والبناء بيشفّره.
+     الشكل: { thread: [{from:"her"|"me", text:"..."}], quotes: [...], since: "..." }
+     quotes = «كلامك اللي بحبه». لو فاضي سيبه null. */
+  chatCipher: { iter: 200000, salt: "eLNiaNaSXeC9zyI/r/MOQw==", iv: "TB+vKN1d/sZ7AnzO", tag: "alXG2QrShUJbMNdim1rs2w==", ct: "fhwP/s2Mef9aP4Ut0FXaDwUij1nhXnQNEavwxXcCs9PmxGuDifFyRqA4gNQTBzmaLFQEiYfPIvFXTvvKe4fmP5sD3LCxK2uTD+qTAOUzIZbh/ycQOuY3dHCyRFD3yQ6K+6Kqa3NHe8jBzofUHZU46Oms3RWl6yLFMZRTya/pex0Qb8PMZVMgL757KTwfGm5GmpCq+Tceaf1d1OrpI7r7WyfV5T40YajoFGN952lvETSAAXw86ZuwPtikr7Vp2c4E8JQ92WrC59gzaaJEPTXIWlOMahfDclTRAgPuoyo/0s59eVZ2zQ/gt7qne9c9lYlpRSiJ+2EWME4yd2L0SQJG/OXL0ebhHQ+3nGYg9l9tow8gIzR7sdm6m5Az/hFyxWdXAQ8C3TU0jYU3EOmKMMDoyufLzMZSCEfwhzZEs7rZp8I5Zx2IPIRpCYJPSVLale/7SY0bSdmBfIRb0UazywUtXzGzJxiFU2+FOHsUN7hcsMpkYWNpBTliNBV9CjjgUkrN8l9ayqXqNhmnquHUivp8F4ARWpQ3S0MFofYioDYCQWqZrzPIAUGpyPrXGBuflpAL1wbrUlXYnNAZcP7s1vP6XTlRCLVhESe7KcN/ZOBzhPnCTV2L8T7oMfnWxvjUkl46XzI9ftYli654hyM0TZwnb8cOx1X5" },
   fifteen: [
     "كسوفك أول حاجة لفتتني",
     "حنيتك، مشفتش زيها",
@@ -768,8 +765,10 @@ function bubble(b){
 }
 function renderChat(data){
   if (!data) return;
-  if (data.first){
-    document.getElementById("chatFirst").appendChild(bubble(data.first));
+  var thread = data.thread || [];
+  if (thread.length){
+    var box = document.getElementById("chatFirst");
+    thread.forEach(function(b){ box.appendChild(bubble(b)); });
     document.getElementById("chatSec").hidden = false;
     document.getElementById("chatDate").textContent = "أول يوم اتكلمنا فيه · " + (data.since || CONFIG.knownSinceLabel);
   }
