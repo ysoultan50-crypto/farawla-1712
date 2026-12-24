@@ -207,6 +207,14 @@ input:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(255,92,138,.18)}
 .fifteen li.in{opacity:1;transform:none}
 .fifteen li .st{flex:0 0 16px;margin-top:4px}
 .fifteen li b{color:#ffb3c9;font-weight:900;margin-inline-end:7px;font-variant-numeric:tabular-nums}
+/* ---------- chat ---------- */
+.chat{padding:16px 14px;border-radius:20px;display:grid;gap:10px}
+.bub{max-width:88%;padding:11px 13px;border-radius:15px;font-size:14.5px;line-height:1.72;opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+.bub.in{opacity:1;transform:none}
+.bub.her{justify-self:flex-start;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.15);border-start-start-radius:5px}
+.bub.me{justify-self:flex-end;background:linear-gradient(135deg,rgba(216,27,70,.55),rgba(255,92,138,.32));border:1px solid rgba(255,146,178,.38);border-start-end-radius:5px}
+.bub .t{display:block;margin-top:5px;font-size:10.5px;color:rgba(255,240,246,.5);text-align:left;letter-spacing:.3px}
+.chat-date{margin-top:10px;text-align:center;font-size:12.5px;color:var(--muted)}
 /* ---------- music ---------- */
 .music-row{margin-top:22px;text-align:center;position:relative;z-index:2}
 .music-btn{padding:11px 20px;border-radius:999px;border:1px solid var(--stroke);background:var(--glass);color:var(--ink);font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .2s ease,transform .15s ease}
@@ -273,6 +281,17 @@ input:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(255,92,138,.18)}
         <b>كل سنة وانتي طيبة يا فراولة 🎉</b>
         <span>وبكرة عيد ميلادك 🎂</span>
       </div>
+    </section>
+
+    <section class="sec" id="chatSec" hidden>
+      <div class="sec-title"><span class="line"></span>أول رسالة بينا<span class="line"></span></div>
+      <div class="chat glass" id="chatFirst"></div>
+      <p class="chat-date" id="chatDate"></p>
+    </section>
+
+    <section class="sec" id="quotesSec" hidden>
+      <div class="sec-title"><span class="line"></span>كلامك اللي بحبه<span class="line"></span></div>
+      <div class="chat glass" id="chatQuotes"></div>
     </section>
 
     <section class="sec">
@@ -409,7 +428,14 @@ var CONFIG = {
     "أفطر معاكي أول يوم رمضان",
     "أشوفك مبسوطة وأنا واقف جنبك"
   ],
-  letterCipher: { iter: 200000, salt: "rXO1824F42TasVPDF6da7A==", iv: "Tptmr/KcZYLa0mVr", tag: "Xufr7qpQNIHZGWjpVarjpg==", ct: "ngyjaf1rHb0b14VD6DG4/rhlPjJWQi1umv2ziZrI0Y54tgyjG29xnGUAfAQM5Rg0xcVGg3A1CWzPH8gDgh6gZdUi37oRhERqwJ9YX2jzK9D6X0dfj9DpD//fpqq3/SyS4D0PZwoSgwjsmzj3uYGa43wMxrADfP2Ys8ltXLHp6Ejeh/Iv51dg/8MeIswNd569ZJZ4tvLR9MQmV88Yuomh0VHCLX68UTGpdGk2prpKnNG+CkWCgDS85IlzuUBjQNa6n6Lj5lUXLKzOg8FyB3iYjItny2amhPl3ZSmiZ8hutMSJLoG4g9bcSZNv9gihq0iZ+CaTltyskzmFTLhHsYGik+Lo5ANe9oSCAvIH2nfemjg1RBDIg3Wp7GcMPntrdxY2OYAp8CqGfy4MH+sruVKePKITEJu6C/OYPtIdm20PTQPrTpD2d1qHoDQtN2eEMQRmETLny+WGG3f+zP+bnGUAIZTVNYoai2iEGnDAuW913RPOIZPZk2IsEvku9OuguzwM9RcBvnCTmwRxNpyXjtUkazd0m9DVm3VekjS+M1hZlwBVGaKos8+vtLnM8Td8qR9C0hfa9izH2WT+IUvZKsMGFfPagEm8mc77Bgir5VF2BsJxH3RSV/uqFSRkMwIBTqGIjw2sZ8xr7XVX1Am9zL8KTQYzHUB1IOEdGNuZwaiGllecaA0PCLg7XwYKIAl5OnZqBB2sLh8OWKTvf8FSZ1EsHBBVCbTHav1HSHfcvzdS43gDJmwAOOSHLFdshRlZNzqbE5k9uAvUYS7VFndCanvODK3N5XVYlmzoYwxTFtP29EZSl7AuzaW3Fk99J2my5vuNwK/tI+o6bFw=" },   /* يتولّد وقت البناء — ما تعدلهاش بايدك */
+  letterCipher: { iter: 200000, salt: "uQvTr36Xj7YKd3sE7+YnLw==", iv: "rLJtUnOubZPI/uIq", tag: "OXNoRTYYb8a9/0cl2Z2UKg==", ct: "TaKuhXYGAIBPI9Pi+Ss+4MkULWukxWqEUVv5a8f5M9p68aHEccjHrPSj4zCiEQ/I76N8EZmPefJMzdMmJQPu4NFl6HQiKfZignbC5bNtCzReyHe+yfbqcHrT9XaSMOGVg1Ow/AiiKWcNeTC5gjZzYRwr/26V1fyibmagf0EboYqgN3ya1mEsNDX+U/FbjNyBda54dVXk6kTo95/CFhHJFGvUBgZFe3/TcsTFdF5qcbZtrVvze1n5bGt2WRZDrwxXXwoliVlaaSNQKJoF/Zpig5HYdyskHn8+d01qgxE6ZjnTbRB/yrmpaerqRHId4VaVApKXnrIEvhTM1ORdIpmQMWGAD5Dl44JqR1xP7mvaPQhwcAuf6VBznKV7LRtRsCbYwv4jLXCVeSUiGg+Uupw8fGPAOs/hFdmQZo4n6IQOtGQvJWF6bzZe2/3w8Bz2iSxGxHrezSmo/Ev29fB7l4gconjfKEdj0T8bNQzj/Ahdg53wSpA28QSxjy1WB605aPuG+vRo0JtKClBpvVsTPl/N7I2UQIECKxRz57miGwLkdEVaZ0m7sBcYCk11YZ4570vWJneTt2T1hYRVi6qjHlWgjvwHuV7mqUUcpDi8U+xxffs1GEBcJHzgHfL+z3MIElxhQaXzmBzwEUXDmEyQgCL7+k9SPpg09/X6r/9GVd/Ue7GgwYDNAGAo5qc+V73Fwo3IkdBRQtx+Ny+M2mQ5UhosOPJLyopk+Ab8lswGaj5UKyR6rX3MUk5u37GLC37n+KMfR8IWqCNT2vEgKpn4ICdqf8nU89Q3w8P62+7vE2pep6SRAJ5ZfSA2Xjgjijfw3UThE+Y4EPpxYc0=" },   /* يتولّد وقت البناء — ما تعدلهاش بايدك */
+  /* أول رسالة بينا + جمل من كلامها — تتحط هنا كنص عادي والبناء بيشفّرها.
+     مثال:
+     chat: { first: { from:"her", text:"...", time:"9:41 م" },
+             quotes: [ {from:"her", text:"...", time:""} ],
+             since: "١٧/١٢/٢٠٢٦" },
+     لو فاضية سيبها null. */
+  chatCipher: null,
   fifteen: [
     "كسوفك أول حاجة لفتتني",
     "حنيتك، مشفتش زيها",
@@ -592,8 +618,8 @@ function b64u(s){
   for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
   return u;
 }
-function decryptLetter(){
-  var c = CONFIG.letterCipher, enc = new TextEncoder();
+function decryptBlob(c){
+  var enc = new TextEncoder();
   return crypto.subtle.importKey("raw", enc.encode(CONFIG.password), "PBKDF2", false, ["deriveKey"])
     .then(function(km){
       return crypto.subtle.deriveKey(
@@ -612,7 +638,7 @@ function openLetter(){
   modal.classList.add("show");
   if (box.dataset.built) return;
   box.innerHTML = '<p style="text-align:center;color:#8d0f2f">لحظة واحدة…</p>';
-  decryptLetter().then(function(lines){
+  decryptBlob(CONFIG.letterCipher).then(function(lines){
     var html = "";
     lines.forEach(function(line){ html += "<p>" + line + "</p>"; });
     box.innerHTML = html;
@@ -641,6 +667,7 @@ $("#gateForm").addEventListener("submit", function(e){
       $("#main").classList.add("show");
       window.scrollTo(0, 0);
       tick();
+      loadChat();
     }, 1900);
   } else {
     $("#gateErr").textContent = "لأ مش ده 🙈 جرّبي تاني";
@@ -731,6 +758,33 @@ $("#gateForm").addEventListener("submit", function(e){
     document.addEventListener("click", once);
   }
 })();
+
+/* ---------- chat (encrypted) ---------- */
+function bubble(b){
+  var d = document.createElement("div");
+  d.className = "bub " + (b.from === "me" ? "me" : "her");
+  d.innerHTML = '<span>' + b.text + '</span>' + (b.time ? '<span class="t">' + b.time + '</span>' : '');
+  return d;
+}
+function renderChat(data){
+  if (!data) return;
+  if (data.first){
+    document.getElementById("chatFirst").appendChild(bubble(data.first));
+    document.getElementById("chatSec").hidden = false;
+    document.getElementById("chatDate").textContent = "أول يوم اتكلمنا فيه · " + (data.since || CONFIG.knownSinceLabel);
+  }
+  if (data.quotes && data.quotes.length){
+    var q = document.getElementById("chatQuotes");
+    data.quotes.forEach(function(b){ q.appendChild(bubble(b)); });
+    document.getElementById("quotesSec").hidden = false;
+  }
+  var all = document.querySelectorAll("#chatFirst .bub, #chatQuotes .bub");
+  Array.prototype.forEach.call(all, function(n, i){ setTimeout(function(){ n.classList.add("in"); }, 140 * i); });
+}
+function loadChat(){
+  if (!CONFIG.chatCipher) return;
+  decryptBlob(CONFIG.chatCipher).then(renderChat)["catch"](function(){});
+}
 
 /* ---------- go ---------- */
 tick();
