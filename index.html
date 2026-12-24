@@ -392,7 +392,7 @@ input:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(255,92,138,.18)}
   <div class="letter">
     <h3>جواب ليك <svg class="mini-straw" viewBox="0 0 40 48" aria-hidden="true"><use href="#straw"/></svg></h3>
     <div id="letterBody"></div>
-    <div class="sign">— يوسف</div>
+    <div class="sign" id="letterSign">— لولو</div>
     <button class="btn close" id="letterClose" type="button">أقفله ❤️</button>
   </div>
 </div>
@@ -410,6 +410,7 @@ var CONFIG = {
   newYearTitle: "كل سنة وانتي طيبة يا فراولة 🎉",
   newYearSub: "وبكرة عيد ميلادك 🎂",
   badge: "بحبك ❤️",
+  signature: "— لولو",   /* توقيع الجواب */
   loveButtons: [
     { label: "بحبك ❤️",     note: "بحبك… وده أصدق حاجة قلتها في حياتي." },
     { label: "بموت فيكي 💞", note: "بموت فيكي… ومش عارف أشرحها غير كده." },
@@ -428,11 +429,11 @@ var CONFIG = {
     "أفطر معاكي أول يوم رمضان",
     "أشوفك مبسوطة وأنا واقف جنبك"
   ],
-  letterCipher: { iter: 200000, salt: "yazPvJp4DFLsDfo0iWp5Ng==", iv: "Z3MN7ip8hX8fF6sU", tag: "9ZNBhsaIaDEgPrSnFzuuMg==", ct: "onfSR5g7hazofiP6uIOrY4QCN8WkC646CK+tyC8QGgATL2X/RfMMxgUsexbDFjP+znDDJ3Pql4C2AqdRaXxOqzdQTpT36ZcAnoZIgLOpQJO4nggJTFpHY+ItcJ5pW174nhUBKgb0iZ/e4NCOnHDsLBPDPW/22cBB0ecs3mC67ROV9rfYr4p2iwE0enMWANOJBlLmZlOFAUUcX7Pim7/4VI0IugB9e4dX8jxXP9PkpF0V4wkhM0rXsLigJ+ZN0rkIE3kqZ3pKoUB4MBvtaanWmGe6pQAsnHdKqaZkSHsJDtVR7UKc/XLDvIUBCA0nMvGp9xHmzfQ4SH8HNEGH+8+O/HGUBcb/+dmFVYyRXlU7ZIyLsCYsdoYYq20pgWOAVc+IPiPIFTETrpG74K8Kpii2a73/oonsX+mK1lvd/TfdMJFxVLw2WF6SZ8zFBEe1afFpbPqWnuCc5WONRd0PayApEWkTLzo5if1D0j+bUUkG7QJQdTc6UJzb5RYJ6mpqdhbABj6i9J1uwwe/GwincB7zX+XWepW3jEfFqGep5Ta+f+SKPBsq5rlATY6tVdVPkrTk/b2PgkzX/SV2pGcNqGy3qNqdaDcCAO5OR3Ees5pUffyBDDuu1y4HCf2vPxFtb8leA/4huQdEqbEyNbOCq4p7+cvneGANgcpmtayui2XAMjomYNHb4cNiCAvdtD/s7t0GEL9JL7+VVwkU6ZtOBbR9xsv+PO31MMs1Yimg+FaNeAXH4IJNPAzNZTj3wPeyvPChViBqabDPZRl0A+Lmm63Zo2DzqdMx+W1ptf6jND8L3J+jgYr6RdfYRZ9wjA2GZrAqZP5WDWx0dq0=" },   /* يتولّد وقت البناء — ما تعدلهاش بايدك */
+  letterCipher: { iter: 200000, salt: "jY1yNOPBOFToRGB4NRW5Dg==", iv: "5BqjKx/DuRT+UABE", tag: "l32REOTO8Hu/haSFq4JaDg==", ct: "FqC7X+KQjL2QBdnavKAFxUtBZJfs1KehqghFVmr7jQnWsOc8FMSGQbOfvbp6kBfG4UMod1wYAgO0w/0OzEHtFhT6C+FVJHmJId9XZ6FAgOid3HnPoIYDWZ8sBIEjEn27WP+UjDIs/NxRG/aJYLkG1H1LawlvLZzis5HDHFxecuQR6niwey0CmLSlZWYb3driDaClDSEAorkncQhm5o4KvU0YmCAwoLTqyER/FgJlAOjeeq66FeXdr5woNxZhHywRp5jVRo9/QZ28ya3FCh2wxsK8zBGsdSiR7hW/4k7gJfILDnqoIELtqyIwi9ui40UYvTWJtORgKyDo4NHQn/Qcl1vwrTu5axCHE9/uoYn2vRv6vE04zdbLB86lhAE0QHODA2wGHCy5z/3l1ZuAKhdFYHWYg8lUWfx7nhDN2aYpWzsU5r73JTvsI4sZdzEp/2TGbBmXQrqXeYahcU3fwlx9on43cXRsurTzoK2rb3jt8RkoiDPOoRY1EOkN8uRhrhyKUmYUGwaswAHyOQ7lNyaaTuLP8OvXhPG7cSxDutl23cmldK0tC+adIrkRGqtcGeETENPrf0WBhlcWvzbWTsb50jlnM5/8W92/dl1oEXtR2XgPWHvBskFink+f0Oxnung7Imzq8OS7T5FLRIAScOTuv/d5HGbc9/RX+VjIpzeueaZjPHzATh4BW2a8I12S/krsBcmOCELaIks3Z5vKPM+ZIQAzPlYKXs+qygNQoxuoyhCtSyYQDFcm0kZhtOVihAwaxKQ8VwfLsMa2fJpbXe8D74W68p+87ZpYlEANqL+nLcNfUnoUdnkRTvVVd7gf3YSskAnKhh13ZF8=" },   /* يتولّد وقت البناء — ما تعدلهاش بايدك */
   /* كلام حقيقي بينهم — نص عادي هنا، والبناء بيشفّره.
      الشكل: { thread: [{from:"her"|"me", text:"..."}], quotes: [...], since: "..." }
      quotes = «كلامك اللي بحبه». لو فاضي سيبه null. */
-  chatCipher: { iter: 200000, salt: "eLNiaNaSXeC9zyI/r/MOQw==", iv: "TB+vKN1d/sZ7AnzO", tag: "alXG2QrShUJbMNdim1rs2w==", ct: "fhwP/s2Mef9aP4Ut0FXaDwUij1nhXnQNEavwxXcCs9PmxGuDifFyRqA4gNQTBzmaLFQEiYfPIvFXTvvKe4fmP5sD3LCxK2uTD+qTAOUzIZbh/ycQOuY3dHCyRFD3yQ6K+6Kqa3NHe8jBzofUHZU46Oms3RWl6yLFMZRTya/pex0Qb8PMZVMgL757KTwfGm5GmpCq+Tceaf1d1OrpI7r7WyfV5T40YajoFGN952lvETSAAXw86ZuwPtikr7Vp2c4E8JQ92WrC59gzaaJEPTXIWlOMahfDclTRAgPuoyo/0s59eVZ2zQ/gt7qne9c9lYlpRSiJ+2EWME4yd2L0SQJG/OXL0ebhHQ+3nGYg9l9tow8gIzR7sdm6m5Az/hFyxWdXAQ8C3TU0jYU3EOmKMMDoyufLzMZSCEfwhzZEs7rZp8I5Zx2IPIRpCYJPSVLale/7SY0bSdmBfIRb0UazywUtXzGzJxiFU2+FOHsUN7hcsMpkYWNpBTliNBV9CjjgUkrN8l9ayqXqNhmnquHUivp8F4ARWpQ3S0MFofYioDYCQWqZrzPIAUGpyPrXGBuflpAL1wbrUlXYnNAZcP7s1vP6XTlRCLVhESe7KcN/ZOBzhPnCTV2L8T7oMfnWxvjUkl46XzI9ftYli654hyM0TZwnb8cOx1X5" },
+  chatCipher: { iter: 200000, salt: "3MJTh+Ae3hWxp8y6jotszA==", iv: "zD1l3Ow3Jn/chGn8", tag: "mq7cBN4Ud8dEQvP230h60Q==", ct: "MXIOrVU6lKnbzHkbuU76kwjore3WnU5iSWfgFLdGEbwf4AeHwb1NPDqDmVoJaP3IruUHEupraV0Ed424m1hiNCbwwxnipr+qN7YDQX3vtJAsUfmmlq3DTJMQdnarYLm7dzwGHnCVSWQ0DYM7R4OT7zQIAHOtC9zZGjrAuk/m04GZMdDYJAY1EQZ6ST8Itnz8SNuFY7bOvb6Av848gEsxURuAa41XeytpMjLGQXJyIdSLTysZUf8CFCowrEcVJYC5k5379x6pBo3dr1g71bOSLLAUTdw/8C42zYPAF4FpPNP8d1aPTxlUZW12JPHAXotdUd8QJ7c8ac7eO5RFB4TqlMMelOpeM16QHfdAySFtmaQFHJstbAUXNW1BLL80pf2fK+i1qVp87TOKiJU4myEFm4TLJWQ6Bo4QeXhDAHgl/f0XHCNX8UxUzTMZzh0Xq21jiMdXSHkEHbruOEVDv4w53uraIvCM8B4dPOMWjEhRn6t8p2oy5jxQDwC7s9tgR8haZ+GU4JaJ0X7p/wmw0UqHXNJFyPbukCrNNCuJEnyAgfoOp805ZjgfJa4hAsKu8bP0/cCxT5JMdq1/qBnDfPTIGp6zx87s67yH7uat8+3Too80jhuKZwM84sc898KWx0ngUeuABUX3sudV+O50t6a97TMGSRF2" },
   fifteen: [
     "كسوفك أول حاجة لفتتني",
     "حنيتك، مشفتش زيها",
@@ -489,6 +490,7 @@ var NYEAR = new Date(CONFIG.newYearAt).getTime();
 /* ---------- build content from CONFIG ---------- */
 $("#heroName").textContent = CONFIG.name;
 $(".badge").textContent = CONFIG.badge;
+$("#letterSign").textContent = CONFIG.signature;
 $(".since").textContent = "من يوم ما عرفتك · " + CONFIG.knownSinceLabel;
 $("#newyear").querySelector("b").textContent = CONFIG.newYearTitle;
 $("#newyear").querySelector("span").textContent = CONFIG.newYearSub;
