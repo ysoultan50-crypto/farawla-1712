@@ -400,6 +400,8 @@ input:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(255,92,138,.18)}
 /* ============================================================
    كل حاجة تتعدل من هنا — من مكان واحد
    ============================================================ */
+var PREVIEW = false;   /* صفحة المعاينة بتتحول true وقت البناء */
+
 var CONFIG = {
   name: "فراولة",
   password: "17122026",
@@ -429,11 +431,11 @@ var CONFIG = {
     "أفطر معاكي أول يوم رمضان",
     "أشوفك مبسوطة وأنا واقف جنبك"
   ],
-  letterCipher: { iter: 200000, salt: "elwGUyw6uArg/8kRqoClHA==", iv: "t3zEEE7tLP9JmHKe", tag: "q7RlnmAhT93GGYa/Eo1Ldw==", ct: "GhFY+5mS7cmDwPNW69ofQ0F0j5OOSEH4iVrxj9o1RyPI3k5H7RVqDTzk3uJk+zV3Aoc/KGsbp9qFmU5k6qpTz73/HShkjShxKQzEvdoaqluy9z+XYLF7kuZdAU5bUq6/qeaiVFAn0ofAEOsrpJNNBFcLWLEhgkMqnwDHFUVgChhWRkZXMkSyS//Xfd1tHywN8yUOoUdsgU/Ji8cQR7Cm3Phgi67fanlBs1qGcK1hi+5zcKz1dOreL1IBgKnWLNA91dURzyKxmel9P08zdGpBhELj8ttwNT1C2S0v9GtoR2yKQFnPsWDwazTAtTX3UF6ABT7gsenQUl9vUqsuen83RXonuKBfwggcABhhagg+VnpWob+wCXvRr+Wphv89giHNesYSzlt7wzrmIuZOTmZNGVfk1MJyaTkVTMsaglzA3BuaMNaSlWj9HgpqHNUFW7XoX/gWfDzAFe/j5L1za48xtglD3njMyfUayBLO+F05aDJaLzv9qvo3JosNQvRLHwyhd+Sqrc/mswweNSHXEWpxvOIlh1tcrS0KU7D2SlD//gMTah5Jc4ZJkRnIEC8468ThQbD+a1IumCimvOUoIMM4mXZ03Nk2xAZ85OPlivZ0FOay8OEqCp7vSNqXu7EN1UNmAm1sc/ul63MIynwNw1nY9hrPDujwSa8fRSYzr4SZhBm7wlJ+tQVX9GbXRNhePCYajdsSi/B1IHIXEpV42dO7CvvBqfJxr7wfsU+DcPkW3nvH2b95L4WK9L2c8U+vECHI45v4JjjB6O2MIvjkswz7zNG9s0Y0UqKfXwVEQ5UNfTd9SBelipY+Xb1Bvh9ip5D+V1Vi3Fejnh93gIHkgOq0hyI=" },   /* يتولّد وقت البناء — ما تعدلهاش بايدك */
+  letterCipher: { iter: 200000, salt: "UtHR3BbqBi3nipHm51juVg==", iv: "3M7oRtI86XFPSHvO", tag: "RctIXK5DpG2rxgl6S3Mjsw==", ct: "4848VpPXdUwxjLusiZ5gw42Qxlbho4IOuW2bXPwPYeF1qQ0hXB3O5gJNhXkdmCQnHWgPf0gsTq3wsdeGVl/4i/KVf9leBxhO9O0edAKfEmBR7MHJzRRXQu15WO6yrZxLcEmXJpXKIRhTDykRbGlyivEbSiusnnpgI2lzaUaSRRJ3IguDZfwhFUZoc/vw5wYotzhVUgm2nBed0Q5Jg4+ue+g32pjBbzCG1O6R/a7bNcEukWGpEjtiGFT11D6o8c3CvbcFlcVwEA/3E9JXf/jBJzSg8wuXRfpAfaR2yNHYJUrpe8VtksfxQaoBG3hl0hN6TDNlFpyipxeYb2BV8qO6ah0CqOtxRHctFFQPyQNqsQftWsx6jU7jsYxNoSytkvH//G77IL2ReTFyllQ9c6ydiRW/QJBAdFm2ZiyHPAnkYf2QcWwNgsDLbl5vQ5Wc5x5ZCU1Ub1YG6fmeN6LmfzBueiFhq0HF7L5Amks6yvuFNpkb7R518aRCwXEzFTLjUBrZ1U9899pvjlHbE7zW2FZcDHCX7GLRIewJq0JBb+TCgcyWU6gDNehc30SDnO+IUn+D2zfLmNAwlvyfFsEF3AXTaFqIv9eD5byd8TSOZK06K0MjamkJPe/LvfH5p9mrl/JsDzb5Yv3rNpuwp4X9zhiax3LCDnU4auo93uanO1qZ1WrFlELqNVUK234wotk+TK6OizXMQG4ibugVHgBx/unwiErAeAQbFcgG5XbvDRwM/SvCL+YSi+UYiswxQBSfsFpJO6/M1AzM9WSA89wvFUTyC6zfdq/qY+7cvkfFRNUxUpbsVp8DF/XKOs1y7gwHzuFNRUd+1D4v8N5RHSvLNvVSLe8=" },   /* يتولّد وقت البناء — ما تعدلهاش بايدك */
   /* كلام حقيقي بينهم — نص عادي هنا، والبناء بيشفّره.
      الشكل: { thread: [{from:"her"|"me", text:"..."}], quotes: [...], since: "..." }
      quotes = «كلامك اللي بحبه». لو فاضي سيبه null. */
-  chatCipher: { iter: 200000, salt: "w9U1Kz1A9MVr3mEDbxdf6w==", iv: "+5R3osqYwS876XB6", tag: "nJaI6ykSw/S1p2hXb5+y4w==", ct: "MaYTzuzypxHD/EvSl1ZM68icrepQk3w35xU3jM9HqgrEydcfnGmHS5I+3TccunJR9mDOJo7LE+dUrQj4CGciqyMWqGD3ACdZWOSF2ToqINKNhXkQdpB0u0/dIp4w66Bp3vm4Rtpb87glbHgn/4OBuZTxs2ZNA79wFr2d5MmlIMMO/P3L0zUZ3sXfIj1weCSFxAQ7FqzM9NP1Va6hnBCduWAz6zsGi1zVGCh5wtzsuxcSipQdXV4/UfTb94uJUK296iodhhIMdwUaWiDmsJ4HZUAS/w+4c12m4wFqrlZw06fLaWiBXRW+a7UjqdLXZ88p91NAelGjzldv7kXl5N3XrM+Ybry3zvxzGlw/VfVU020wPskI6cxZvU8a4B4G4tv23VxLyHr3wYrPrssQyV26wNHIzKdT8/n8Ua4IPdModqAmWOg0iBkVrmqetLNCtfohNVq67NkziFF8Jj73/kT39FANJK21LTORnR2XLqWGDGAxi6RWGDEnSGfrPowxbF5u76r1qGyZ1mCdUBJxRV0NeNM0WFmkYfzHa0v/Ky2V8q57Z4WmwwW0/kGnAlXW/QWBeCLrt4QWK4d01s0M1LiGvw5hp2qgQCtayCzTK2YcokBswImjM6QfZhJ0pNF+ziwGQ2goU38qnFPenZXqsoeQHG+x6JcXdJVBSmbShpD2WacVeTP5J6Yl+b5UW5pbQo3rNkIjdlumH9Za4XjgkeshkmOKkO32gDCl7I17ud4m+EgC86SUvahJgCsvhY9mCf1NsMIjPfdN4QO4hGeDXlDrvDHr/9yHJUdeNBrD9tJa93gihE728Zp3YpUwy7us2Qk4q5fGTE/guclPtzWd+7WAbO55QsAuqJQDC3ELQR7nEfrUFVyrAnYMUfQLpY0hsny06/xc" },
+  chatCipher: { iter: 200000, salt: "eR1LyJ4FOlxGPcMqKJh90w==", iv: "STdStWms8P2f06gI", tag: "zWKvZXEqxaqwZL0GLBrCcg==", ct: "UYMk0SL43TNQBmHIKQsIaEbK2gTmu1roHoAM28JdD9K5Yx01EkUcnDOFFtPLxHDgSM/9Q3dn5Gc8Ud5w86JrQ87l3bJCDWGycbxDoEWJ5Clt9jcb6srkXanngrD6h3pEq0a1/cRYImCvfHh4FvdvqJ6zTJnifN3z8tD5r8nEuHeYcl7YytnzEqBOFZZOl584qPfT2AQjTmCMn3Kt/eS3g3F06ikAhlLRdoLOgJ4Z3KF0vOmwcYa173Jh2/gN/KaQy0FhgS72gXP/oh62KcZqsnZ/hgCexEPj3y6QfPTwLXS3qt6Y9iDAVMJ8vP9gdMFbKF3oRodxy2N0WbwkCE7Fm3yr0H6ZH4ZOjGZ8j/7EW6Q7uktiU/kBlIj/Yj+8d4BZQcpPelsTPjWZbTVdu8AegOEwxvLswOKi6ClAsAaq79/TL2ZcZGs/FkEXdc9XNPNC14dIORAfxPyx6NlOZWDC0gc/B9f6oxwwReV/XeBm2eipHsT/ZO2a81gbDZ2largJvVqbLNnwN38d3OfMlX2/528heZSfW50p9ZuFhOiwC1cDXPlqHLGWQqcLEa772Y4uKapFUQQWBWr0rfPPAYDKaBM84f9+JLavOfgdNnHsPLNlvDSmLcShD5cR0u3oF2cIQ0axku3nw+k6pQyjep0WPtBbhizheSXABm25zoKOkTCdoUM6ngv4nuVW/VOFBKH3QY9HCLw282MC7QJ+ut6IFISFoc9ml5CXAUaa2aYft2pp0AKtmKWSpxQjibkS4jZ2oser3GhNeXntudQ8cVIvEEBVVvKj9QVmVP+0EoiknTKq32pLJHFvR7nEIkA1yUFgVHpFqkozqLWjstgXt8PGSVBiMH2tcUfYJspXK+3oWEUvIj0bhEPAXPNGjv4ZtGDosF1l" },
   fifteen: [
     "كسوفك أول حاجة لفتتني",
     "حنيتك، مشفتش زيها",
@@ -560,11 +562,12 @@ function tick(){
   $("#cM").textContent = pad(a.m); $("#cS").textContent = pad(a.s);
 
   var left = BDAY - now;
+  var isBday = PREVIEW || left <= 0;
   var ny = $("#newyear");
-  ny.hidden = !(now >= NYEAR && now < BDAY);
-  $("#cakeSec").hidden = !(now >= BDAY);
+  ny.hidden = !(PREVIEW || (now >= NYEAR && now < BDAY));
+  $("#cakeSec").hidden = !isBday;
 
-  if (left > 0){
+  if (!isBday){
     var b = parts(left);
     $("#bD").textContent = ar(b.d); $("#bH").textContent = pad(b.h);
     $("#bM").textContent = pad(b.m); $("#bS").textContent = pad(b.s);
