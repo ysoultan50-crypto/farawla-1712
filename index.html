@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#2b0722">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>فراولة</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 48'><path d='M20 47c9.6 0 16-8.2 16-17.8C36 19.8 29 15 20 15S4 19.8 4 29.2C4 38.8 10.4 47 20 47z' fill='%23d81b46'/><path d='M20 15.4c-2.9-3.6-7.4-4.6-10.4-3.9 1.9 2.9 4.7 4.5 7.4 4.8-1.9 1-3 2.6-3.2 4.4 2.8-.8 4.7-2.6 5.6-4.4.9 1.8 2.8 3.6 5.6 4.4-.2-1.8-1.3-3.4-3.2-4.4 2.7-.3 5.5-1.9 7.4-4.8-3-.7-7.5.3-10.4 3.9z' fill='%234f9a5b'/></svg>">
 <style>
 :root{
   --ink:#fff0f6;--muted:#f3c9db;
@@ -191,6 +192,26 @@ input:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(255,92,138,.18)}
   10%{opacity:1}
   100%{transform:translateY(108vh) rotate(360deg);opacity:.9}
 }
+/* ---------- cake ---------- */
+.cake-box{margin-top:4px;padding:22px 16px 18px;border-radius:22px;text-align:center}
+.cake{width:212px;height:auto;display:block;margin:0 auto;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.cake .flame{transition:opacity .28s ease,transform .28s ease;transform-origin:center bottom;transform-box:fill-box}
+.cake .candle.out .flame{opacity:0;transform:scale(.25)}
+.cake .smoke{opacity:0;transition:opacity .35s ease .12s}
+.cake .candle.out .smoke{opacity:.8}
+.cake-hint{margin-top:12px;font-size:14px;font-weight:800;color:#ffd3e1}
+.cake-wish{margin-top:10px;font-size:16.5px;font-weight:900;color:#fff;line-height:1.75}
+/* ---------- 15 things ---------- */
+.fifteen{list-style:none;padding:16px 16px 14px;border-radius:20px;display:grid;gap:12px}
+.fifteen li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.65;opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.fifteen li.in{opacity:1;transform:none}
+.fifteen li .st{flex:0 0 16px;margin-top:4px}
+.fifteen li b{color:#ffb3c9;font-weight:900;margin-inline-end:7px;font-variant-numeric:tabular-nums}
+/* ---------- music ---------- */
+.music-row{margin-top:22px;text-align:center;position:relative;z-index:2}
+.music-btn{padding:11px 20px;border-radius:999px;border:1px solid var(--stroke);background:var(--glass);color:var(--ink);font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .2s ease,transform .15s ease}
+.music-btn:active{transform:scale(.97)}
+.music-btn.on{background:linear-gradient(135deg,rgba(255,92,138,.45),rgba(216,27,70,.35));border-color:rgba(255,146,178,.6)}
 @media (min-width:480px){.name{font-size:60px}.card{height:172px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -275,6 +296,33 @@ input:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(255,92,138,.18)}
       <div class="bday-done" id="bdayDone" hidden>كل سنة وانتي طيبة يا فراولة 🎂</div>
     </section>
 
+    <section class="sec" id="cakeSec" hidden>
+      <div class="sec-title"><span class="line"></span>كل سنة وانتي طيبة<span class="line"></span></div>
+      <div class="cake-box glass">
+        <svg class="cake" id="cake" viewBox="0 0 220 200" role="img" aria-label="تورتة عيد ميلاد">
+          <defs>
+            <linearGradient id="cakeG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ff9dba"/><stop offset=".45" stop-color="#e0355f"/><stop offset="1" stop-color="#9c1036"/>
+            </linearGradient>
+            <linearGradient id="flameG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff3b0"/><stop offset=".55" stop-color="#ffb43d"/><stop offset="1" stop-color="#ff6a3d"/>
+            </linearGradient>
+            <linearGradient id="plateG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="rgba(255,255,255,.22)"/><stop offset="1" stop-color="rgba(255,255,255,.06)"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="110" cy="182" rx="88" ry="13" fill="url(#plateG)" stroke="rgba(255,255,255,.22)"/>
+          <rect x="42" y="104" width="136" height="70" rx="16" fill="url(#cakeG)"/>
+          <path d="M42 120 q12 12 24 0 t24 0 t24 0 t24 0 t24 0 v-10 q-120 0 -120 10z" fill="#ffe6ee" opacity=".92"/>
+          <ellipse cx="110" cy="104" rx="68" ry="12" fill="#fff2f7"/>
+          <g id="candles"></g>
+          <svg x="96" y="82" width="28" height="34" viewBox="0 0 40 48"><use href="#straw"/></svg>
+        </svg>
+        <p class="cake-hint" id="cakeHint"></p>
+        <p class="cake-wish" id="cakeWish" hidden></p>
+      </div>
+    </section>
+
     <section class="sec">
       <div class="sec-title"><span class="line"></span>دوسي على اللي تحبيه<span class="line"></span></div>
       <div class="loves">
@@ -295,6 +343,11 @@ input:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(255,92,138,.18)}
       <ul class="wishes glass" id="wishes"></ul>
     </section>
 
+    <section class="sec" id="fifteenSec">
+      <div class="sec-title"><span class="line"></span>١٥ حاجة بحبها فيكي<span class="line"></span></div>
+      <ol class="fifteen glass" id="fifteen"></ol>
+    </section>
+
     <section class="env-box glass" id="envBox">
       <button class="env-btn" id="envBtn" type="button" aria-label="الجواب">
         <svg class="env-svg shake" viewBox="0 0 200 150" aria-hidden="true">
@@ -309,6 +362,8 @@ input:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(255,92,138,.18)}
       <div class="env-sub" id="envSub">بيتفتح يوم عيد ميلادك</div>
       <div class="env-mini" id="envMini"></div>
     </section>
+
+    <div class="music-row"><button class="music-btn" id="musicBtn" type="button"></button></div>
 
     <div class="foot">١٧ · ١٢ · ٢٠٢٦</div>
   </div>
@@ -354,7 +409,28 @@ var CONFIG = {
     "أفطر معاكي أول يوم رمضان",
     "أشوفك مبسوطة وأنا واقف جنبك"
   ],
-  letterCipher: { iter: 200000, salt: "jRSwgaeckn/SfNGqZKnBkQ==", iv: "27auLjpK1yVK7QtB", tag: "2W0NuHNd4GVxaCYCDbjNyA==", ct: "sAvHy8wzTVKuLxWMxch2NhcVefziyoJWc9lB5gvtdb7eKdvuZHtbzBUSBZNTSMFDIVSMNcCLZ8qjqzGM0odP6g69ovhxrZTPz23Dz+juFMh9teSkA0fmK02waDGxId3vrha1OpyGNtzhqK38yE0v11EYzU6JfhFmEImkANlpnPeCr99nyTMbq7RalwfiRHDrqnYTVMHsfxp86p0/WZvKfBEx5MeYHHW9FbpjPwRLJl/3yo2UEDg59qsys0ZyDzqQHzwcG8sBIAbc0OwNft7EOy6YFlFkNQMv+AGKUX611SvMl9SFjIHk4V25nEffAIpSi/7RZr7hkFfOxERTqB4ZcjNLXNhyAp4oCfmxdwkzwzEtd9xv8LEobj71eDgIc+153oK0XP1SNWzg5u8Sspiz2QcMeW+4Nfo3FYimpdQywGLQQDBEM2mL7oUZ8y5QUiWmcp8vSkQHlVk9L3dMBtQ4YqHu8A0pkwa+ahx3K6u2oaeftZgw/397GbRradWlp2xwkGWH0Sa8gy8EQDsHw4mm7aJoN8BhU7IM0jHSWyLaQ5ln8gesXoPR7pMOAt72VHhH6hVhow1dqqnLDbO/OrDjS3lbtzl/rQ6Mh33Fw4a0KvrBRWl1eyFr96P7Aczqizeq3zEgf9llp5KKlB1izjm+qaeOnOghP8TKzJWrO7plA42Own4Q61KsFeLx/a640E+jPnJM7FH/QZ06C5VJCRtuVpYtCaWdS69fiauA3+1DUl4z4SY4Guy27yxgFfrFOC3gXFHAXOYYsvm3HtKDR+3pzoUtr0Hj1i/am5dlYaU8U/9iR08H+l0Kdf1UNap0bVK1Jvnry8/s8Ow=" },   /* يتولّد وقت البناء — ما تعدلهاش بايدك */
+  letterCipher: { iter: 200000, salt: "rXO1824F42TasVPDF6da7A==", iv: "Tptmr/KcZYLa0mVr", tag: "Xufr7qpQNIHZGWjpVarjpg==", ct: "ngyjaf1rHb0b14VD6DG4/rhlPjJWQi1umv2ziZrI0Y54tgyjG29xnGUAfAQM5Rg0xcVGg3A1CWzPH8gDgh6gZdUi37oRhERqwJ9YX2jzK9D6X0dfj9DpD//fpqq3/SyS4D0PZwoSgwjsmzj3uYGa43wMxrADfP2Ys8ltXLHp6Ejeh/Iv51dg/8MeIswNd569ZJZ4tvLR9MQmV88Yuomh0VHCLX68UTGpdGk2prpKnNG+CkWCgDS85IlzuUBjQNa6n6Lj5lUXLKzOg8FyB3iYjItny2amhPl3ZSmiZ8hutMSJLoG4g9bcSZNv9gihq0iZ+CaTltyskzmFTLhHsYGik+Lo5ANe9oSCAvIH2nfemjg1RBDIg3Wp7GcMPntrdxY2OYAp8CqGfy4MH+sruVKePKITEJu6C/OYPtIdm20PTQPrTpD2d1qHoDQtN2eEMQRmETLny+WGG3f+zP+bnGUAIZTVNYoai2iEGnDAuW913RPOIZPZk2IsEvku9OuguzwM9RcBvnCTmwRxNpyXjtUkazd0m9DVm3VekjS+M1hZlwBVGaKos8+vtLnM8Td8qR9C0hfa9izH2WT+IUvZKsMGFfPagEm8mc77Bgir5VF2BsJxH3RSV/uqFSRkMwIBTqGIjw2sZ8xr7XVX1Am9zL8KTQYzHUB1IOEdGNuZwaiGllecaA0PCLg7XwYKIAl5OnZqBB2sLh8OWKTvf8FSZ1EsHBBVCbTHav1HSHfcvzdS43gDJmwAOOSHLFdshRlZNzqbE5k9uAvUYS7VFndCanvODK3N5XVYlmzoYwxTFtP29EZSl7AuzaW3Fk99J2my5vuNwK/tI+o6bFw=" },   /* يتولّد وقت البناء — ما تعدلهاش بايدك */
+  fifteen: [
+    "كسوفك أول حاجة لفتتني",
+    "حنيتك، مشفتش زيها",
+    "إني بحس إني مبسوط من غير سبب لما بتكوني معايا",
+    "إن كلامك بيهدّي دماغي",
+    "طريقتك في الكلام",
+    "إنك بتسمعيني بجد",
+    "اسمك لما بيظهر على الشاشة",
+    "إنك بتضحكيني من غير ما تحاولي",
+    "إنك صادقة",
+    "إنك بتخليني عايز أبقى أحسن",
+    "إنك بتفتكري حاجات صغيرة",
+    "هدوءك",
+    "إنك مش زي حد",
+    "إني بحس إني أعرفك من زمان",
+    "إنك فراولة… وخلاص"
+  ],
+  cakeCandles: 5,
+  cakeHint: "دوسي على التورتة… وانفخي الشمع 🕯️",
+  cakeWish: "اتمنّي أمنية… وأنا هحققها ❤️",
+  music: { src: "music.mp3", volume: 0.35, off: "شغّلي الموسيقى 🎵", on: "اقفلي الموسيقى 🔇" },
   celebrate: ["💗","🍓","💞","✨","🎂","❤️"]
 };
 
@@ -461,6 +537,7 @@ function tick(){
   var left = BDAY - now;
   var ny = $("#newyear");
   ny.hidden = !(now >= NYEAR && now < BDAY);
+  $("#cakeSec").hidden = !(now >= BDAY);
 
   if (left > 0){
     var b = parts(left);
@@ -571,6 +648,89 @@ $("#gateForm").addEventListener("submit", function(e){
     $("#pass").focus();
   }
 });
+
+/* ---------- cake ---------- */
+(function cake(){
+  var g = document.getElementById("candles"), n = CONFIG.cakeCandles || 5, html = "";
+  for (var i = 0; i < n; i++){
+    var cx = 110 + (i - (n - 1) / 2) * 26;
+    html += '<g class="candle" data-i="' + i + '">' +
+      '<rect x="' + (cx - 3) + '" y="72" width="6" height="30" rx="3" fill="#ffe9c9"/>' +
+      '<rect x="' + (cx - 1.5) + '" y="66" width="3" height="8" fill="#7d1030"/>' +
+      '<ellipse class="flame" cx="' + cx + '" cy="60" rx="4.6" ry="8" fill="url(#flameG)"/>' +
+      '<circle class="smoke" cx="' + cx + '" cy="50" r="2.6" fill="rgba(255,255,255,.55)"/>' +
+    '</g>';
+  }
+  g.innerHTML = html;
+  var cakeEl = document.getElementById("cake"), hint = document.getElementById("cakeHint"),
+      wish = document.getElementById("cakeWish"), left = n;
+  hint.textContent = CONFIG.cakeHint;
+  cakeEl.addEventListener("click", function(){
+    var lit = cakeEl.querySelector(".candle:not(.out)");
+    if (!lit) return;
+    lit.classList.add("out");
+    left--;
+    if (left > 0){
+      hint.textContent = left === 1 ? "فاضلة شمعة واحدة… كمّلي 🕯️" : "فاضل " + ar(left) + " شمعات… كمّلي 🕯️";
+    } else {
+      hint.textContent = "";
+      wish.textContent = CONFIG.cakeWish;
+      wish.hidden = false;
+      confetti(60);
+    }
+  });
+})();
+
+/* ---------- 15 things ---------- */
+(function fifteen(){
+  var ol = document.getElementById("fifteen");
+  CONFIG.fifteen.forEach(function(t, i){
+    var li = document.createElement("li");
+    li.innerHTML = '<svg class="st" width="16" height="19" viewBox="0 0 40 48" aria-hidden="true"><use href="#straw"/></svg>' +
+      '<span><b>' + ar(i + 1) + '</b>' + t + '</span>';
+    li.style.transitionDelay = ((i % 5) * 0.07).toFixed(2) + "s";
+    ol.appendChild(li);
+  });
+  if (!("IntersectionObserver" in window)){
+    Array.prototype.forEach.call(ol.children, function(li){ li.classList.add("in"); });
+    return;
+  }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  Array.prototype.forEach.call(ol.children, function(li){ io.observe(li); });
+})();
+
+/* ---------- music ---------- */
+(function music(){
+  var btn = document.getElementById("musicBtn"), audio = null, on = false, saved = null;
+  try { saved = sessionStorage.getItem("farawla_music"); } catch (e) {}
+  btn.textContent = CONFIG.music.off;
+  function mk(){
+    if (audio) return audio;
+    audio = new Audio(CONFIG.music.src);
+    audio.loop = true; audio.preload = "auto"; audio.volume = CONFIG.music.volume;
+    return audio;
+  }
+  function setOn(v){
+    on = v;
+    btn.classList.toggle("on", v);
+    btn.textContent = v ? CONFIG.music.on : CONFIG.music.off;
+    try { sessionStorage.setItem("farawla_music", v ? "1" : "0"); } catch (e) {}
+  }
+  btn.addEventListener("click", function(e){
+    e.stopPropagation();
+    if (on){ if (audio) audio.pause(); setOn(false); return; }
+    mk().play().then(function(){ setOn(true); })["catch"](function(){ setOn(false); });
+  });
+  if (saved === "1"){
+    var once = function(){
+      document.removeEventListener("click", once);
+      mk().play().then(function(){ setOn(true); })["catch"](function(){});
+    };
+    document.addEventListener("click", once);
+  }
+})();
 
 /* ---------- go ---------- */
 tick();
